@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug via OpenOCD (ST-Link)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "openocd",
+      "executable": "${workspaceFolder}/build/${workspaceFolderBasename}.elf",
+      "configFiles": [
+        "interface/stlink.cfg",
+        "target/${MCU_OPENOCD_TARGET}.cfg"
+      ],
+      "svdFile": "${workspaceFolder}/svd/${MCU_SVD_FILE}",
+      "runToEntryPoint": "main",
+      "showDevDebugOutput": "none",
+      "preLaunchTask": "Build firmware"
+    },
+    {
+      "name": "Debug via J-Link",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "jlink",
+      "executable": "${workspaceFolder}/build/${workspaceFolderBasename}.elf",
+      "device": "${MCU_JLINK_DEVICE}",
+      "interface": "swd",
+      "runToEntryPoint": "main",
+      "preLaunchTask": "Build firmware"
+    },
+    {
+      "name": "Debug via QEMU (no hardware)",
+      "type": "cortex-debug",
+      "request": "launch",
+      "servertype": "qemu",
+      "executable": "${workspaceFolder}/build/${workspaceFolderBasename}.elf",
+      "cpu": "cortex-m4",
+      "machine": "lm3s6965evb"
+    }
+  ]
+}

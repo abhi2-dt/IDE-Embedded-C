@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "ms-vscode.cpptools",
+    "ms-vscode.cpptools-extension-pack",
+    "marus25.cortex-debug",
+    "keroc.hex-fmt",
+    "ms-vscode.serial-monitor",
+    "llvm-vs-code-extensions.vscode-clangd",
+    "ms-vscode.cmake-tools",
+    "twxs.cmake",
+    "jebbs.plantuml"
+  ]
+}

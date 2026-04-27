@@ -1,0 +1,40 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+  "editor.tabSize": 4,
+  "editor.rulers": [100],
+  "editor.renderWhitespace": "boundary",
+
+  "C_Cpp.intelliSenseEngine": "disabled",
+  "C_Cpp.autocomplete": "disabled",
+  "C_Cpp.errorSquiggles": "disabled",
+
+  "clangd.arguments": [
+    "--clang-tidy",
+    "--completion-style=detailed",
+    "--header-insertion=never",
+    "--background-index"
+  ],
+
+  "cortex-debug.openocdPath": "/usr/bin/openocd",
+  "cortex-debug.gdbPath": "arm-none-eabi-gdb",
+
+  "files.associations": {
+    "*.h": "c",
+    "*.ld": "linkerscript"
+  },
+  "files.exclude": {
+    "**/build/**": true,
+    "**/.git/**": true
+  },
+
+  "terminal.integrated.defaultProfile.linux": "bash",
+  "terminal.integrated.env.linux": {
+    "PATH": "/usr/bin/arm-none-eabi-gcc:${env:PATH}"
+  },
+
+  "search.exclude": {
+    "**/build": true,
+    "**/Drivers": false
+  }
+}
